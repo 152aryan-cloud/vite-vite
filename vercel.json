@@ -1,0 +1,8 @@
+{
+  "crons": [
+    { "path": "/api/cron/notify?slot=evening_start", "schedule": "15 22 * * 1-5" },
+    { "path": "/api/cron/notify?slot=evening_late",  "schedule": "0 1 * * 2-6"  },
+    { "path": "/api/cron/notify?slot=weekend_noon",  "schedule": "30 16 * * 0,6" },
+    { "path": "/api/cron/notify?slot=weekend_eve",   "schedule": "0 0 * * 0,1"  }
+  ]
+}
