@@ -1,12 +1,6 @@
 import { Redis } from "@upstash/redis";
 import webpush from "web-push";
 
-webpush.setVapidDetails(
-  `mailto:${process.env.VAPID_EMAIL}`,
-  process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
-  process.env.VAPID_PRIVATE_KEY
-);
-
 // Fallback messages by time slot
 const TEMPLATES = {
   evening_start: [
@@ -39,6 +33,13 @@ export async function GET(req) {
   }
 
   const slot = new URL(req.url).searchParams.get("slot") || "evening_start";
+
+  // Set VAPID details here (inside handler, not at module level) so env vars are available
+  webpush.setVapidDetails(
+    `mailto:${process.env.VAPID_EMAIL}`,
+    process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
+    process.env.VAPID_PRIVATE_KEY
+  );
 
   try {
     const redis = Redis.fromEnv();
